@@ -1,0 +1,39 @@
+{
+  "info": {
+    "_postman_id": "bf7b070f-942f-42b6-a708-80e13eda84fe",
+    "name": "Athom Callback",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40646544"
+  },
+  "item": [
+    {
+      "name": "Register a callback URL",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://callback.athom.com/oauth2",
+          "protocol": "https",
+          "host": [
+            "callback",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "oauth2"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

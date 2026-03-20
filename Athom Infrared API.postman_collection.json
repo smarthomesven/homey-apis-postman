@@ -1,0 +1,165 @@
+{
+  "info": {
+    "_postman_id": "348775d6-0e3e-45f0-ae78-d70415efa672",
+    "name": "Athom Infrared API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40646544"
+  },
+  "item": [
+    {
+      "name": "Get brands",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://infrared-api.athom.com/api/v1/brand?type",
+          "protocol": "https",
+          "host": [
+            "infrared-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "brand"
+          ],
+          "query": [
+            {
+              "key": "type",
+              "value": null,
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get types",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://infrared-api.athom.com/api/v1/type?brand",
+          "protocol": "https",
+          "host": [
+            "infrared-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "type"
+          ],
+          "query": [
+            {
+              "key": "brand",
+              "value": null
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search devices",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://infrared-api.athom.com/api/v1/device/search?query",
+          "protocol": "https",
+          "host": [
+            "infrared-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "device",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "query",
+              "value": null,
+              "description": "Search query"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get devices",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://infrared-api.athom.com/api/v1/device?name&brand&type",
+          "protocol": "https",
+          "host": [
+            "infrared-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "device"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": null
+            },
+            {
+              "key": "brand",
+              "value": null,
+              "type": "text"
+            },
+            {
+              "key": "type",
+              "value": null,
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get device",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://infrared-api.athom.com/api/v1/device/{{deviceId}}?secret",
+          "protocol": "https",
+          "host": [
+            "infrared-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "device",
+            "{{deviceId}}"
+          ],
+          "query": [
+            {
+              "key": "secret",
+              "value": null,
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

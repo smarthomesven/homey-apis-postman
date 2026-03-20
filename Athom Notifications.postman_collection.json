@@ -1,0 +1,47 @@
+{
+  "info": {
+    "_postman_id": "df0730ba-a3df-4c94-a09a-126a5a8a5af6",
+    "name": "Athom Notifications",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40646544"
+  },
+  "item": [
+    {
+      "name": "Send push notification",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://notifications.athom.com/v2/push?secret",
+          "protocol": "https",
+          "host": [
+            "notifications",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "v2",
+            "push"
+          ],
+          "query": [
+            {
+              "key": "secret",
+              "value": null,
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

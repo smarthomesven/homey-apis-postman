@@ -1,0 +1,136 @@
+{
+  "info": {
+    "_postman_id": "8498e988-7a0c-424c-96cf-40bd21d4fa00",
+    "name": "Athom Energy API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40646544"
+  },
+  "item": [
+    {
+      "name": "Get zone",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://energy-api.athom.com/api/v1/zone?latitude&longitude&secret",
+          "protocol": "https",
+          "host": [
+            "energy-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "zone"
+          ],
+          "query": [
+            {
+              "key": "latitude",
+              "value": null,
+              "type": "text"
+            },
+            {
+              "key": "longitude",
+              "value": null,
+              "type": "text"
+            },
+            {
+              "key": "secret",
+              "value": null,
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get zones",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://energy-api.athom.com/api/v1/zone?secret",
+          "protocol": "https",
+          "host": [
+            "energy-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "zone"
+          ],
+          "query": [
+            {
+              "key": "secret",
+              "value": null
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get day ahead prices electricity",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://energy-api.athom.com/api/v1/day-ahead-prices/electricity?zoneId&zoneVersion&date&timezone&currency&interval&secret",
+          "protocol": "https",
+          "host": [
+            "energy-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "day-ahead-prices",
+            "electricity"
+          ],
+          "query": [
+            {
+              "key": "zoneId",
+              "value": null
+            },
+            {
+              "key": "zoneVersion",
+              "value": null,
+              "type": "text"
+            },
+            {
+              "key": "date",
+              "value": null,
+              "type": "text"
+            },
+            {
+              "key": "timezone",
+              "value": null,
+              "type": "text"
+            },
+            {
+              "key": "currency",
+              "value": null,
+              "type": "text"
+            },
+            {
+              "key": "interval",
+              "value": null,
+              "type": "text"
+            },
+            {
+              "key": "secret",
+              "value": null,
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

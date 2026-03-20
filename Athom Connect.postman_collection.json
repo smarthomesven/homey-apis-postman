@@ -1,0 +1,204 @@
+{
+  "info": {
+    "_postman_id": "d04b4477-66f4-4ca7-bb79-df1372bef377",
+    "name": "Athom Connect",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40646544"
+  },
+  "item": [
+    {
+      "name": "Ping a Homey",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://connect.athom.com/api/homey/{{homeyId}}/ping",
+          "protocol": "https",
+          "host": [
+            "connect",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "homey",
+            "{{homeyId}}",
+            "ping"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Accept a sharing request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://connect.athom.com/api/homey/{{homeyId}}/invite/accept",
+          "protocol": "https",
+          "host": [
+            "connect",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "homey",
+            "{{homeyId}}",
+            "invite",
+            "accept"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Confirm a push notification",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://connect.athom.com/api/homey/{{homeyId}}/push/confirm/{{pushId}}",
+          "protocol": "https",
+          "host": [
+            "connect",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "homey",
+            "{{homeyId}}",
+            "push",
+            "confirm",
+            "{{pushId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Queue a mobile event",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://connect.athom.com/api/mobile/event?homeyId",
+          "protocol": "https",
+          "host": [
+            "connect",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "mobile",
+            "event"
+          ],
+          "query": [
+            {
+              "key": "homeyId",
+              "value": null,
+              "description": "ID of the Homey"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Send an OAuth2 code to Homey",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://connect.athom.com/api/homey/{{homeyId}}/callback/oauth2",
+          "protocol": "https",
+          "host": [
+            "connect",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "homey",
+            "{{homeyId}}",
+            "callback",
+            "oauth2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Send a webhook to Homey",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://connect.athom.com/api/homey/{{homeyId}}/webhook/{{webhookId}}",
+          "protocol": "https",
+          "host": [
+            "connect",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "homey",
+            "{{homeyId}}",
+            "webhook",
+            "{{webhookId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

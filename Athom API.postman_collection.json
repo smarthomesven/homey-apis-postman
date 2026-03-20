@@ -1,0 +1,2380 @@
+{
+  "info": {
+    "_postman_id": "ea5e1ba8-92c6-4f86-86f9-fa56359d17f1",
+    "name": "Athom API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40646544"
+  },
+  "item": [
+    {
+      "name": "Obtain a delegation token",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/delegation/token?audience",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "delegation",
+            "token"
+          ],
+          "query": [
+            {
+              "key": "audience",
+              "value": null,
+              "description": "The target audience",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Verifies a delegation token",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/delegation/verify?token",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "delegation",
+            "verify"
+          ],
+          "query": [
+            {
+              "key": "token",
+              "value": null
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obtain a public key for offline token verification",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/delegation/key",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "delegation",
+            "key"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obtain OAuth2 credentials",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "client_id",
+              "value": "",
+              "description": "OAuth2 client ID",
+              "type": "text",
+              "uuid": "f54d42f3-2631-41a8-b113-7343dc7cb5a1"
+            },
+            {
+              "key": "client_secret",
+              "value": "",
+              "description": "OAuth2 client secret",
+              "type": "text",
+              "uuid": "1f73cd91-cd9d-46b4-9dee-929d6f91d300"
+            },
+            {
+              "key": "grant_type",
+              "value": "",
+              "description": "OAuth2 grant type. Enum: authorization_code, refresh_token, client_credentials or password",
+              "type": "text",
+              "uuid": "10c63f6b-9efb-44a5-b0d8-1f7896b5ad13"
+            },
+            {
+              "key": "refresh_token",
+              "value": "",
+              "description": "OAuth2 refresh token. Required when refresh_token grant is used.",
+              "type": "text",
+              "uuid": "ad99929a-531d-40be-a0f0-27ae20147ab4"
+            },
+            {
+              "key": "code",
+              "value": "",
+              "description": "OAuth2 authorization_code. Required when authorization_code grant is used.",
+              "type": "text",
+              "uuid": "eeaa260f-885c-4200-b44b-03109ff5c160"
+            },
+            {
+              "key": "username",
+              "value": "",
+              "description": "Resource owner's username. Required when password grant is used.",
+              "type": "text",
+              "uuid": "20998e65-b4b2-43fe-babc-edd07379b988"
+            },
+            {
+              "key": "password",
+              "value": "",
+              "description": "Resource owner's password. Required when password grant is used.",
+              "type": "text",
+              "uuid": "2d3d25f1-b024-45ff-a9e8-2b2274c55a89"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://api.athom.com/oauth2/token",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "oauth2",
+            "token"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Send a password reset email",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/login/password-forgotten",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "login",
+            "password-forgotten"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create a user",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/user?newsletter&gettingStarted",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user"
+          ],
+          "query": [
+            {
+              "key": "newsletter",
+              "value": null,
+              "description": "Set to true to subscribe to newsletter",
+              "type": "text"
+            },
+            {
+              "key": "gettingStarted",
+              "value": null,
+              "description": "Set to false to prevent Getting Started e-mails",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get a user",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/user/{{userId}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "{{userId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update a user",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/user/{{userId}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "{{userId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete a user",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/user/{{userId}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "{{userId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add a device to a user",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/user/{{userId}}/device",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "{{userId}}",
+            "device"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update user device data",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/user/{{userId}}/device/{{deviceId}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "{{userId}}",
+            "device",
+            "{{deviceId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete user device data",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/user/{{userId}}/device/{{deviceId}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "{{userId}}",
+            "device",
+            "{{deviceId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get user addresses",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/user/{{userId}}/address",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "{{userId}}",
+            "address"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add user address",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/user/{{userId}}/address",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "{{userId}}",
+            "address"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update user address",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/user/{{userId}}/address/{{addressId}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "{{userId}}",
+            "address",
+            "{{addressId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete user address",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/user/{{userId}}/address/{{addressId}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "{{userId}}",
+            "address",
+            "{{addressId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update user subscription",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/user/{{userId}}/subscription/{{subscriptionId}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "{{userId}}",
+            "subscription",
+            "{{subscriptionId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete user subscription",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/user/{{userId}}/subscription/{{subscriptionId}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "{{userId}}",
+            "subscription",
+            "{{subscriptionId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add app_developer_trusted role",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/user/{{userId}}/role/app_developer_trusted",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "{{userId}}",
+            "role",
+            "app_developer_trusted"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Remove app_developer_trusted role",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/user/{{userId}}/role/app_developer_trusted",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "{{userId}}",
+            "role",
+            "app_developer_trusted"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add installer role",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/user/{{userId}}/role/installer",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "{{userId}}",
+            "role",
+            "installer"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Remove installer role",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/user/{{userId}}/role/app_developer_trusted",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "{{userId}}",
+            "role",
+            "app_developer_trusted"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get authenticated user",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/user/me?additionalScopes",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "me"
+          ],
+          "query": [
+            {
+              "key": "additionalScopes",
+              "value": null,
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get all users that accepted this user's invite",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/user/me/accepted_invites",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "me",
+            "accepted_invites"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get your personal access token for Homey CLI",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/user/me/pat/apps",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "me",
+            "pat",
+            "apps"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete your personal access token for Homey CLI",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/user/me/pat/apps",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "me",
+            "pat",
+            "apps"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Change the password of the authenticated user",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/user/me/password",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "me",
+            "password"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get user data",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/user/{{userId}}/profile",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "{{userId}}",
+            "profile"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get user sessions",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/user/{{userId}}/session",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "{{userId}}",
+            "session"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete a user's session",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/user/{{userId}}/session/{{sessionId}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "{{userId}}",
+            "session",
+            "{{sessionId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Accept another user's invite",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/user/{{userId}}/accept_invite/{{inviterId}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "{{userId}}",
+            "accept_invite",
+            "{{inviterId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get the current user's newsletter subscription status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/user/me/newsletter",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "me",
+            "newsletter"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Subscribe the current user to the newsletter",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/user/me/newsletter",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "me",
+            "newsletter"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Unsubscribe the current user from the newsletter",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/user/me/newsletter",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "me",
+            "newsletter"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get an installer's information",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/user/{{userId}}/installer-information",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "{{userId}}",
+            "installer-information"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update an installer's information",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/user/{{userId}}/installer-information",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "{{userId}}",
+            "installer-information"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get the current user's OAuth2 clients",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/user/me/client",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "me",
+            "client"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create an OAuth2 client",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/user/me/client",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "me",
+            "client"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update an OAuth2 client",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/user/me/client/{{clientId}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "me",
+            "client",
+            "{{clientId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete an OAuth2 client",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/user/me/client/{{clientId}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "user",
+            "me",
+            "client",
+            "{{clientId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obtain a list of Bridges",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/bridge/?serial&serialHash=",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "bridge",
+            ""
+          ],
+          "query": [
+            {
+              "key": "serial",
+              "value": null,
+              "description": "Unique Serial Number",
+              "type": "text"
+            },
+            {
+              "key": "serialHash",
+              "value": "",
+              "description": "Unique Serial Number Hash (SHA256)",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create a new Bridge",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/bridge/",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "bridge",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get a Bridge",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/bridge/{{serial}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "bridge",
+            "{{serial}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update a Bridge",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/bridge/{{serial}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "bridge",
+            "{{serial}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Activate a Bridge",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/bridge/{{serial}}/activate",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "bridge",
+            "{{serial}}",
+            "activate"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obtain a list of Homeys",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/homey/?serial&softwareVersion&search&page",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "homey",
+            ""
+          ],
+          "query": [
+            {
+              "key": "serial",
+              "value": null,
+              "description": "Homey Serial number"
+            },
+            {
+              "key": "softwareVersion",
+              "value": null,
+              "description": "Homey software version"
+            },
+            {
+              "key": "search",
+              "value": null,
+              "description": "Freetext search"
+            },
+            {
+              "key": "page",
+              "value": null,
+              "description": "The page",
+              "type": "text"
+            }
+          ]
+        },
+        "description": "Paginated by 100 results."
+      },
+      "response": []
+    },
+    {
+      "name": "Create a new Homey",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/homey/",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "homey",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get a single Homey",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/homey/{{homeyId}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "homey",
+            "{{homeyId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update a Homey",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/homey/{{homeyId}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "homey",
+            "{{homeyId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete a Homey",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/homey/{{homeyId}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "homey",
+            "{{homeyId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Activate a Homey",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/homey/{{homeyId}}/activate",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "homey",
+            "{{homeyId}}",
+            "activate"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add a Homey license",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/homey/{{homeyId}}/license/{{licenseId}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "homey",
+            "{{homeyId}}",
+            "license",
+            "{{licenseId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create a Homey user",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/homey/{{homeyId}}/user",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "homey",
+            "{{homeyId}}",
+            "user"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete a Homey user",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/homey/{{homeyId}}/user/{{userId}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "homey",
+            "{{homeyId}}",
+            "user",
+            "{{userId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete all Homey users",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/homey/{{homeyId}}/user/reset",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "homey",
+            "{{homeyId}}",
+            "user",
+            "reset"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get all Homey associated metadata",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/homey/{{homeyId}}/metadata",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "homey",
+            "{{homeyId}}",
+            "metadata"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Homey metadata",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/homey/{{homeyId}}/metadata/{{key}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "homey",
+            "{{homeyId}}",
+            "metadata",
+            "{{key}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add Homey metadata",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/homey/{{homeyId}}/metadata/{{key}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "homey",
+            "{{homeyId}}",
+            "metadata",
+            "{{key}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Homey metadata",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/homey/{{homeyId}}/metadata/{{key}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "homey",
+            "{{homeyId}}",
+            "metadata",
+            "{{key}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Homey associated metadata",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/homey/{{homeyId}}/metadata/{{key}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "homey",
+            "{{homeyId}}",
+            "metadata",
+            "{{key}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Homey Connection Notifications",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/homey/{{homeyId}}/send-connection-notifications",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "homey",
+            "{{homeyId}}",
+            "send-connection-notifications"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create a Homey Self-Hosted Server",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/homey/shs",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "homey",
+            "shs"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete a Homey Self-Hosted Server",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/homey/shs/{{homeyId}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "homey",
+            "shs",
+            "{{homeyId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update a Homey Self-Hosted Server Subscription",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/homey/shs/{{homeyId}}/subscription",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "homey",
+            "shs",
+            "{{homeyId}}",
+            "subscription"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Transfer a Homey Self-Hosted Server Lifetime License",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/homey/shs/{{homeyId}}/transfer-lifetime-license",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "homey",
+            "shs",
+            "{{homeyId}}",
+            "transfer-lifetime-license"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update custom hostname for a Homey Self-Hosted Server",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/homey/shs/{{homeyId}}/custom-hostname",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "homey",
+            "shs",
+            "{{homeyId}}",
+            "custom-hostname"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete custom hostname of Homey Self-Hosted Server",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/homey/shs/{{homeyId}}/custom-hostname",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "homey",
+            "shs",
+            "{{homeyId}}",
+            "custom-hostname"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Send formatted email through Athom's mailservers",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/mail/formatted",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "mail",
+            "formatted"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add user to MailChimp list",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/mail/mailchimp",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "mail",
+            "mailchimp"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add or update user to a MailChimp list",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/mail/mailchimp",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "mail",
+            "mailchimp"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add tag to MailChimp user",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/mail/mailchimp/tag",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "mail",
+            "mailchimp",
+            "tag"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Remove tag from a MailChimp user",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/mail/mailchimp/tag/{{tag}}/list/{{listId}}/user/{{userId}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "mail",
+            "mailchimp",
+            "tag",
+            "{{tag}}",
+            "list",
+            "{{listId}}",
+            "user",
+            "{{userId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obtain a list of Portals",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/portal/?serial",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "portal",
+            ""
+          ],
+          "query": [
+            {
+              "key": "serial",
+              "value": null,
+              "description": "Unique Serial Number",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create a Portal",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/portal/",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "portal",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get a Portal",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/portal/{{serial}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "portal",
+            "{{serial}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update a Portal",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/portal/{{serial}}",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "portal",
+            "{{serial}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Activate a Portal",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://api.athom.com/portal/{{serial}}/activate",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "portal",
+            "{{serial}}",
+            "activate"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get app installs statistics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/stats/app-installs",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "stats",
+            "app-installs"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get app drivers statistics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/stats/app-drivers",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "stats",
+            "app-drivers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get location statistics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/stats/locations?since",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "stats",
+            "locations"
+          ],
+          "query": [
+            {
+              "key": "since",
+              "value": null,
+              "description": "Unix timestamp (seconds)",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Homey SW version stats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/stats/homey-software-versions",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "stats",
+            "homey-software-versions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Homey production stats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/stats/homey-production-speed?min&max",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "stats",
+            "homey-production-speed"
+          ],
+          "query": [
+            {
+              "key": "min",
+              "value": null,
+              "description": "lower date boundary (ISO)"
+            },
+            {
+              "key": "max",
+              "value": null,
+              "description": "upper date boundary (ISO)",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Homey owner email list",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.athom.com/stats/homey-owner-data?softwareVersion&homeyId&homeySn&barcodeMin&barcodeMax&appId&appChannel&appVersion&page",
+          "protocol": "https",
+          "host": [
+            "api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "stats",
+            "homey-owner-data"
+          ],
+          "query": [
+            {
+              "key": "softwareVersion",
+              "value": null,
+              "description": "Homey software version",
+              "type": "text"
+            },
+            {
+              "key": "homeyId",
+              "value": null,
+              "type": "text"
+            },
+            {
+              "key": "homeySn",
+              "value": null,
+              "type": "text"
+            },
+            {
+              "key": "barcodeMin",
+              "value": null,
+              "type": "text"
+            },
+            {
+              "key": "barcodeMax",
+              "value": null,
+              "type": "text"
+            },
+            {
+              "key": "appId",
+              "value": null,
+              "type": "text"
+            },
+            {
+              "key": "appChannel",
+              "value": null,
+              "type": "text"
+            },
+            {
+              "key": "appVersion",
+              "value": null,
+              "type": "text"
+            },
+            {
+              "key": "page",
+              "value": null,
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1681 @@
+{
+  "info": {
+    "_postman_id": "1ef9bc01-d30f-4839-bfe5-4d51b08ac163",
+    "name": "Athom Apps API",
+    "description": "Athom Apps API, found at apps-api.athom.com. Based on the app specification on [https://apps-api.athom.com/api/v1/specification.json](https://apps-api.athom.com/api/v1/specification.json)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40646544"
+  },
+  "item": [
+    {
+      "name": "Update archive",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/archive/{{archiveId}}",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "archive",
+            "{{archiveId}}"
+          ]
+        },
+        "description": "Update an archive. I don't know where this would be called, but I think the Athom CLI when running `homey app publish`"
+      },
+      "response": []
+    },
+    {
+      "name": "Get all apps",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app?page=&count=&category=&author=",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "",
+              "description": "Page number, 1 page = 20 apps"
+            },
+            {
+              "key": "count",
+              "value": "",
+              "description": "Number of apps to show, see docs for more details"
+            },
+            {
+              "key": "category",
+              "value": "",
+              "description": "Category"
+            },
+            {
+              "key": "author",
+              "value": "",
+              "description": "Athom account ID of the developer, see docs for more details"
+            }
+          ]
+        },
+        "description": "Gets all apps. A page is 20 apps, max value for count is 19 apps. Offset can be used to get more apps. The `category` query parameter can be used to specify the category of the app. Possible categories:\n\n`lights` : Lights  \n`video` : Video  \n`music` : Music  \n`appliances` : Appliances  \n`security` : Security  \n`climate` : Climate  \n`tools` : Tools  \n`internet` : Internet  \n`localization` : Localization  \n`energy` : Energy\n\nThe `author` query parameter specifies the User ID of the developer, to get apps from a specific developer. You can find your user ID here: [https://tools.developer.homey.app/me](https://tools.developer.homey.app/me)\n\nThe endpoint returns app manifests of the apps requested."
+      },
+      "response": []
+    },
+    {
+      "name": "Get apps by 433Mhz signal",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/search-signal-rf433?language=",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "search-signal-rf433"
+          ],
+          "query": [
+            {
+              "key": "language",
+              "value": "",
+              "description": "Language of the app title, see docs for more details"
+            }
+          ]
+        },
+        "description": "This endpoint can search for apps based on 433Mhz recordings provided in the body.\n\n`language` can be one of the following values:\n\n`en` English  \n`nl` Dutch  \n`de` German  \n`fr` French  \n`it` Italian  \n`sv` Swedish  \n`no` Norwegian  \n`es` Spanish  \n`da` Danish  \n`ru` Russian  \n`pl` Polish  \n`ko` South Korean  \n`ar` Arabic"
+      },
+      "response": []
+    },
+    {
+      "name": "Search Apps",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/search?query=&language=&homeyVersion=&homeyPlatformVersion=&homeyModel=",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "query",
+              "value": "",
+              "description": "Search query"
+            },
+            {
+              "key": "language",
+              "value": "",
+              "description": "Language of the app titles"
+            },
+            {
+              "key": "homeyVersion",
+              "value": "",
+              "description": "Homey FW version for filtering based on compatibility"
+            },
+            {
+              "key": "homeyPlatformVersion",
+              "value": "",
+              "description": "Homey Platform version, see docs for more details"
+            },
+            {
+              "key": "homeyModel",
+              "value": "",
+              "description": "Homey Model, see docs for more details"
+            }
+          ]
+        },
+        "description": "This endpoint lets you search for apps. `query` is the search query, `language` is the language of the app names. Possible values:  \n`en` English  \n`nl` Dutch  \n`de` German  \n`fr` French  \n`it` Italian  \n`sv` Swedish  \n`no` Norwegian  \n`es` Spanish  \n`da` Danish  \n`ru` Russian  \n`pl` Polish  \n`ko` South Korean  \n`ar` Arabic\n\n`homeyVersion` defines the firmware version of the Homey. `homeyPlatformVersion` defines the internal platform version (value 1 for Homey Pro 2016-2019 and Homey Cloud, value 2 for Homey Pro 2023-2026, Homey Pro mini and SHS). `homeyModel` defines the Homey model number (f.e. `homey3d` for Homey Pro 2019, `homey5q` for Homey Pro 2023, `homey6q` for Homey Pro mini, `homey7q` for Homey Pro 2026, `shs` for Self Hosted Server, etc.)\n\nOnly `query` is required, the other parameters are optional."
+      },
+      "response": []
+    },
+    {
+      "name": "Get apps by ZigBee information",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/search-zigbee-driver?language=",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "search-zigbee-driver"
+          ],
+          "query": [
+            {
+              "key": "language",
+              "value": "",
+              "description": "Language of the app names, see docs for more details"
+            }
+          ]
+        },
+        "description": "This endpoint can search for apps based on ZigBee manufacturer and model details provided in the body.\n\n`language` can be one of the following values:\n\n`en` English  \n`nl` Dutch  \n`de` German  \n`fr` French  \n`it` Italian  \n`sv` Swedish  \n`no` Norwegian  \n`es` Spanish  \n`da` Danish  \n`ru` Russian  \n`pl` Polish  \n`ko` South Korean  \n`ar` Arabic"
+      },
+      "response": []
+    },
+    {
+      "name": "Get apps by Z-Wave information",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/search-zwave-driver?language=",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "search-zwave-driver"
+          ],
+          "query": [
+            {
+              "key": "language",
+              "value": "",
+              "description": "Language of the app names, see docs for more details"
+            }
+          ]
+        },
+        "description": "This endpoint can search for apps based on the Z-Wave Product ID, Product Type ID and Manufacturer ID provided in the body.\n\n`language` can be one of the following values:\n\n`en` English  \n`nl` Dutch  \n`de` German  \n`fr` French  \n`it` Italian  \n`sv` Swedish  \n`no` Norwegian  \n`es` Spanish  \n`da` Danish  \n`ru` Russian  \n`pl` Polish  \n`ko` South Korean  \n`ar` Arabic"
+      },
+      "response": []
+    },
+    {
+      "name": "Get apps by Matter information",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/search-zwave-driver?language=",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "search-zwave-driver"
+          ],
+          "query": [
+            {
+              "key": "language",
+              "value": "",
+              "description": "Language of the app names, see docs for more details"
+            }
+          ]
+        },
+        "description": "This endpoint can search for apps based on the Z-Wave Product ID, Product Type ID and Manufacturer ID provided in the body.\n\n`language` can be one of the following values:\n\n`en` English  \n`nl` Dutch  \n`de` German  \n`fr` French  \n`it` Italian  \n`sv` Swedish  \n`no` Norwegian  \n`es` Spanish  \n`da` Danish  \n`ru` Russian  \n`pl` Polish  \n`ko` South Korean  \n`ar` Arabic"
+      },
+      "response": []
+    },
+    {
+      "name": "Browse apps",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/browse?query=&language=&category=&platform=&connectivity=&features=&limit&offset",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "browse"
+          ],
+          "query": [
+            {
+              "key": "query",
+              "value": "",
+              "description": "Search query"
+            },
+            {
+              "key": "language",
+              "value": "",
+              "description": "Language of the app names, see docs for more info"
+            },
+            {
+              "key": "category",
+              "value": "",
+              "description": "Categories of the apps (comma-separated), see docs for more info"
+            },
+            {
+              "key": "platform",
+              "value": "",
+              "description": "Platform, can be local or cloud. See docs for more info"
+            },
+            {
+              "key": "connectivity",
+              "value": "",
+              "description": "Connectivity method, see docs for more info"
+            },
+            {
+              "key": "features",
+              "value": "",
+              "description": "Can be used to only return apps with dashboard widgets"
+            },
+            {
+              "key": "limit",
+              "value": null,
+              "description": "How many apps to show"
+            },
+            {
+              "key": "offset",
+              "value": null,
+              "description": "Offset of the list"
+            }
+          ]
+        },
+        "description": "This endpoint lets you search for apps. `query` is the (optional) search query, `language` is the language of the app names. Possible values:  \n`en` English  \n`nl` Dutch  \n`de` German  \n`fr` French  \n`it` Italian  \n`sv` Swedish  \n`no` Norwegian  \n`es` Spanish  \n`da` Danish  \n`ru` Russian  \n`pl` Polish  \n`ko` South Korean  \n`ar` Arabic\n\n`category` defines the categories of the apps to return. Categories are comma-separated. Possible values:\n\n`lights` : Lights  \n`video` : Video  \n`music` : Music  \n`appliances` : Appliances  \n`security` : Security  \n`climate` : Climate  \n`tools` : Tools  \n`internet` : Internet  \n`localization` : Localization  \n`energy` : Energy\n\n`platform` can be either `local` or `cloud` . Use platform `local` for Homey Pro, Homey Pro Mini and SHS. Use platform `cloud` for Homey Cloud.\n\n`connectivity` specifies the connectivity standards of apps to show, comma-separated."
+      },
+      "response": []
+    },
+    {
+      "name": "Sync apps",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/sync",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "sync"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get apps summary",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/summary?secret",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "summary"
+          ],
+          "query": [
+            {
+              "key": "secret",
+              "value": null,
+              "description": "Secret",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get highlighted apps",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/highlight?platforms",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "highlight"
+          ],
+          "query": [
+            {
+              "key": "platforms",
+              "value": null,
+              "description": "Platforms (local or cloud), comma-separated"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get highlighted apps V2",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/highlight2?platform=&language=&tags",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "highlight2"
+          ],
+          "query": [
+            {
+              "key": "platform",
+              "value": "",
+              "description": "Platform (local for Homey Pro/SHS, cloud for Homey Cloud)"
+            },
+            {
+              "key": "language",
+              "value": "",
+              "description": "Language of the app titles"
+            },
+            {
+              "key": "tags",
+              "value": null,
+              "description": "Tags of the results"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get my apps",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/me",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get all live app IDs",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/ids",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "ids"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get all live apps",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/all",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "all"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get review apps",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/review",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "review"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get app",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete app",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get app settings",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/settings",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "settings"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update app settings",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/settings",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "settings"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get app changelog",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/changelog",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "changelog"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update app author",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/author",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "author"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get app icon",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/icon",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "icon"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get app installs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/install?channel&version&secret",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "install"
+          ],
+          "query": [
+            {
+              "key": "channel",
+              "value": null,
+              "description": "Channel (live or test)",
+              "type": "text"
+            },
+            {
+              "key": "version",
+              "value": null,
+              "description": "Version of the app",
+              "type": "text"
+            },
+            {
+              "key": "secret",
+              "value": null,
+              "description": "Secret",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get app install stats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/install/stats",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "install",
+            "stats"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get app drivers stats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/drivers/stats",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "drivers",
+            "stats"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get builds",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/build",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "build"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create build",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/build",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "build"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get build",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/build/{{buildId}}",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "build",
+            "{{buildId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get crashes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/build/{{buildId}}/crash",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "build",
+            "{{buildId}}",
+            "crash"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get crashes stats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/build/{{buildId}}/crash/stats",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "build",
+            "{{buildId}}",
+            "crash",
+            "stats"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update build channel",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/build/{{buildId}}/channel",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "build",
+            "{{buildId}}",
+            "channel"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create submission",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/build/{{buildId}}/submission",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "build",
+            "{{buildId}}",
+            "submission"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get submission comments",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/build/{{buildId}}/submission/comment",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "build",
+            "{{buildId}}",
+            "submission",
+            "comment"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create submission comment",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/build/{{buildId}}/submission/comment",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "build",
+            "{{buildId}}",
+            "submission",
+            "comment"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Retract submission",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/build/{{buildId}}/submission/retract",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "build",
+            "{{buildId}}",
+            "submission",
+            "retract"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Approve submission",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/build/{{buildId}}/submission/approve",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "build",
+            "{{buildId}}",
+            "submission",
+            "approve"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reject submission",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/build/{{buildId}}/submission/reject",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "build",
+            "{{buildId}}",
+            "submission",
+            "reject"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get reviews",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/review",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "review"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update review",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/review",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "review"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete review",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/review",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "review"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get thanks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/thanks",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "thanks"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Say thanks",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/thanks",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "thanks"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get reviews stats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/review/stats",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "review",
+            "stats"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete all reviews",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/review/all",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "review",
+            "all"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update review response",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/review/{{userId}}/response",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "review",
+            "{{userId}}",
+            "response"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete review response",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/review/{{userId}}/response",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "review",
+            "{{userId}}",
+            "response"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create crash",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/crash",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "crash"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reply to crash",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/crash/{{crashId}}/reply",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "crash",
+            "{{crashId}}",
+            "reply"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Discover apps",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/discover",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "discover"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get app suggestions",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/suggestion?offset&length",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "suggestion"
+          ],
+          "query": [
+            {
+              "key": "offset",
+              "value": null,
+              "description": "Offset between the suggestions",
+              "type": "text"
+            },
+            {
+              "key": "length",
+              "value": null,
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create app suggestion",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://apps-api.athom.com/api/v1/app/{{appId}}/suggestion",
+          "protocol": "https",
+          "host": [
+            "apps-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "app",
+            "{{appId}}",
+            "suggestion"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "info": {
+    "_postman_id": "b219e7c1-5625-41d5-aa6f-afd19f5a7f4e",
+    "name": "Athom Weather API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40646544"
+  },
+  "item": [
+    {
+      "name": "Get weather",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://weather-api.athom.com/api/v1/weather?latitude&longitude&homey&language",
+          "protocol": "https",
+          "host": [
+            "weather-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "weather"
+          ],
+          "query": [
+            {
+              "key": "latitude",
+              "value": null,
+              "type": "text"
+            },
+            {
+              "key": "longitude",
+              "value": null,
+              "type": "text"
+            },
+            {
+              "key": "homey",
+              "value": null,
+              "description": "The Homey ID",
+              "type": "text"
+            },
+            {
+              "key": "language",
+              "value": null,
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get hourly weather",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://weather-api.athom.com/api/v1/weather?latitude&longitude&homey",
+          "protocol": "https",
+          "host": [
+            "weather-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "weather"
+          ],
+          "query": [
+            {
+              "key": "latitude",
+              "value": null
+            },
+            {
+              "key": "longitude",
+              "value": null
+            },
+            {
+              "key": "homey",
+              "value": null
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

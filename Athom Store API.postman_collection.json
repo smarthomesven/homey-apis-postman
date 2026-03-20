@@ -1,0 +1,457 @@
+{
+  "info": {
+    "_postman_id": "38fbc11c-b9f9-40fb-84bd-fb284eef9f31",
+    "name": "Athom Store API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40646544"
+  },
+  "item": [
+    {
+      "name": "Get Orders for a User",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://store-api.athom.com/api/user/order",
+          "protocol": "https",
+          "host": [
+            "store-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "user",
+            "order"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Verify a subscription purchase",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://store-api.athom.com/api/subscription/verify",
+          "protocol": "https",
+          "host": [
+            "store-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "subscription",
+            "verify"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Defer a subscription payment",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://store-api.athom.com/api/subscription/defer",
+          "protocol": "https",
+          "host": [
+            "store-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "subscription",
+            "defer"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Restore subscription purchases",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://store-api.athom.com/api/subscription/restore",
+          "protocol": "https",
+          "host": [
+            "store-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "subscription",
+            "restore"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get users that have an expired subscription",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://store-api.athom.com/api/subscription/expired?secret",
+          "protocol": "https",
+          "host": [
+            "store-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "subscription",
+            "expired"
+          ],
+          "query": [
+            {
+              "key": "secret",
+              "value": null,
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Verify a one-time purchase",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://store-api.athom.com/api/one-time-purchase/verify",
+          "protocol": "https",
+          "host": [
+            "store-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "one-time-purchase",
+            "verify"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get an authenticated user's offer",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://store-api.athom.com/api/offer/{{offerId}}",
+          "protocol": "https",
+          "host": [
+            "store-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "offer",
+            "{{offerId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Redeem a Refer a Friend invite",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://store-api.athom.com/api/offer/refer_a_friend",
+          "protocol": "https",
+          "host": [
+            "store-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "offer",
+            "refer_a_friend"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Redeem an authenticated user's offer",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://store-api.athom.com/api/offer/{{offerId}}/redeem",
+          "protocol": "https",
+          "host": [
+            "store-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "offer",
+            "{{offerId}}",
+            "redeem"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create an offer coupon for Apple",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://store-api.athom.com/api/offer/coupon_apple?secret",
+          "protocol": "https",
+          "host": [
+            "store-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "offer",
+            "coupon_apple"
+          ],
+          "query": [
+            {
+              "key": "secret",
+              "value": null
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get the authenticated user's offers",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://store-api.athom.com/api/offer?secret",
+          "protocol": "https",
+          "host": [
+            "store-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "offer"
+          ],
+          "query": [
+            {
+              "key": "secret",
+              "value": null,
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create an offer for a user",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://store-api.athom.com/api/offer?secret",
+          "protocol": "https",
+          "host": [
+            "store-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "offer"
+          ],
+          "query": [
+            {
+              "key": "secret",
+              "value": null,
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create a coupon for a product",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://store-api.athom.com/api/coupon?secret",
+          "protocol": "https",
+          "host": [
+            "store-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "coupon"
+          ],
+          "query": [
+            {
+              "key": "secret",
+              "value": null
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Redeem a coupon code",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://store-api.athom.com/api/{{couponCode}}/redeem",
+          "protocol": "https",
+          "host": [
+            "store-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "{{couponCode}}",
+            "redeem"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}

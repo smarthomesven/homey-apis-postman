@@ -1,0 +1,70 @@
+{
+  "info": {
+    "_postman_id": "c4afc730-4af0-4c7e-94d6-d8fc52f392f3",
+    "name": "Athom DNS API",
+    "description": "Athom DNS API, found at homeylocal.com. Based on the specification available at [http://homeylocal.com/api/specification.json](http://homeylocal.com/api/specification.json)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40646544"
+  },
+  "item": [
+    {
+      "name": "Get certificate",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://homeylocal.com/api/certificate/homey?secret=",
+          "protocol": "http",
+          "host": [
+            "homeylocal",
+            "com"
+          ],
+          "path": [
+            "api",
+            "certificate",
+            "homey"
+          ],
+          "query": [
+            {
+              "key": "secret",
+              "value": ""
+            }
+          ]
+        },
+        "description": "Get a certificate for a Homey"
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "secret",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "info": {
+    "_postman_id": "9c38d3e5-375e-4cef-b332-67998fbeaeb6",
+    "name": "Athom Geolocate",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40646544"
+  },
+  "item": [
+    {
+      "name": "Get a Homey's geolocation",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://geolocate.athom.com/api/v1/geolocate",
+          "protocol": "https",
+          "host": [
+            "geolocate",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "geolocate"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

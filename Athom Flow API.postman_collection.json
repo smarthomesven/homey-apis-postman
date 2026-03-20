@@ -1,0 +1,62 @@
+{
+  "info": {
+    "_postman_id": "1877577e-4d09-49c1-8d07-8e351495366d",
+    "name": "Athom Flow API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40646544"
+  },
+  "item": [
+    {
+      "name": "Share a Flow",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://flow-api.athom.com/api/flow",
+          "protocol": "https",
+          "host": [
+            "flow-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "flow"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get a Flow",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://flow-api.athom.com/api/flow/{{flowId}}",
+          "protocol": "https",
+          "host": [
+            "flow-api",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "flow",
+            "{{flowId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

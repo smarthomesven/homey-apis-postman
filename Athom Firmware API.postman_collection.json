@@ -1,0 +1,35 @@
+{
+  "info": {
+    "_postman_id": "2826a992-ac8c-4b71-9be7-daa1011ba328",
+    "name": "Athom Firmware API",
+    "description": "Athom Firmware API, found at firmware.athom.com. Based on the specification available at [https://firmware.athom.com/specification.json](https://firmware.athom.com/specification.json)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40646544"
+  },
+  "item": [
+    {
+      "name": "Get changelog",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://firmware.athom.com/api/update/changelog/",
+          "protocol": "https",
+          "host": [
+            "firmware",
+            "athom",
+            "com"
+          ],
+          "path": [
+            "api",
+            "update",
+            "changelog",
+            ""
+          ]
+        },
+        "description": "This endpoint gets the changelog for the Homey Pro 2016-2019 models."
+      },
+      "response": []
+    }
+  ]
+}
